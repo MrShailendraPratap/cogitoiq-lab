@@ -1,26 +1,148 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --obsidian: #0B0D12;
+  --slate-surface: #161A23;
+  --coral: #FF5442;
+  --cyan-glow: #38BDF8;
+  --amber-orbit: #F5A623;
+  --text-primary: #F8FAFC;
+  --text-muted: #94A3B8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-obsidian: #0B0D12;
+  --color-slate-surface: #161A23;
+  --color-coral: #FF5442;
+  --color-cyan-glow: #38BDF8;
+  --color-amber-orbit: #F5A623;
+  --color-background: var(--obsidian);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  background-color: #0B0D12;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0B0D12;
+  color: #F8FAFC;
+  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(640px circle at 6% 12%, rgba(255, 84, 66, 0.12), transparent 55%),
+    radial-gradient(680px circle at 94% 18%, rgba(56, 189, 248, 0.11), transparent 55%),
+    radial-gradient(560px circle at 50% 98%, rgba(245, 166, 35, 0.06), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Frosted glassmorphic bento surface */
+.lab-card {
+  background: rgba(22, 26, 35, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.25rem;
+}
+
+.lab-card-hover {
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.lab-card-hover:hover {
+  border-color: rgba(56, 189, 248, 0.28);
+  background: rgba(26, 31, 42, 0.84);
+}
+
+/* Subtle custom range sliders matching the Dark Science Lab theme */
+input[type="range"].lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #38BDF8;
+  border: 2px solid #0B0D12;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].lab-slider.slider-coral::-webkit-slider-thumb {
+  background: #FF5442;
+}
+
+input[type="range"].lab-slider.slider-amber::-webkit-slider-thumb {
+  background: #F5A623;
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+input[type="range"].lab-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #38BDF8;
+  border: 2px solid #0B0D12;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].lab-slider.slider-coral::-moz-range-thumb {
+  background: #FF5442;
+}
+
+input[type="range"].lab-slider.slider-amber::-moz-range-thumb {
+  background: #F5A623;
+}
+
+/* Lightweight animated fallback shimmer for the 3D viewport */
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbitSpin 14s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpin 10s linear infinite reverse;
+}
+
+/* Accessible subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0D12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
 }
