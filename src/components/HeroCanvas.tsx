@@ -1,11 +1,15 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useCallback, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Stars } from "@react-three/drei";
 import * as THREE from "three";
 import { Hand, RotateCcw, SlidersHorizontal, Sparkles } from "lucide-react";
 import { HeroCanvasFallback } from "./HeroCanvasFallback";
+import {
+  HandGestureTracker,
+  type GestureControlValues,
+} from "./HandGestureTracker";
 
 interface SimulationParams {
   massScale: number;
@@ -406,6 +410,14 @@ export default function HeroCanvas({
   const [controlsOpen, setControlsOpen] = useState(true);
   const [handGestures, setHandGestures] = useState(false);
 
+  const handleGestureUpdate = useCallback((values: GestureControlValues) => {
+    setParams({
+      massScale: values.massScale,
+      orbitalVelocity: values.orbitalVelocity,
+      timeDilation: values.timeDilation,
+    });
+  }, []);
+
   const effectiveParams: SimulationParams = {
     massScale: externalParams?.massScale ?? params.massScale,
     orbitalVelocity: externalParams?.orbitalVelocity ?? params.orbitalVelocity,
@@ -435,6 +447,15 @@ export default function HeroCanvas({
           Interactive 3D Spacetime Well
         </span>
       </div>
+
+      {/* Real-time MediaPipe Webcam Hand Gesture Overlay */}
+      {!hideControls && (
+        <HandGestureTracker
+          active={handGestures}
+          onUpdate={handleGestureUpdate}
+          onClose={() => setHandGestures(false)}
+        />
+      )}
 
       {/* Top-right reset & toggle */}
       {!hideControls && (
@@ -561,14 +582,22 @@ export default function HeroCanvas({
               <Hand className="h-3.5 w-3.5" />
               <span>
                 {handGestures
-                  ? "Hand Gestures Ready (Beta Preview)"
+                  ? "Stop Hand Gestures"
                   : "Enable Hand Gestures"}
               </span>
             </button>
             {handGestures && (
-              <p className="text-center text-[10px] text-slate-400">
-                Webcam MediaPipe tracking coming in v1.1 — drag to orbit now.
-              </p>
+              <div className="grid grid-cols-3 gap-1 pt-0.5 text-center text-[9.5px] text-slate-400">
+                <span className="rounded-md border border-white/5 bg-[#0B0D12]/60 py-1">
+                  <strong className="text-[#FF5442]">Pinch</strong> Mass
+                </span>
+                <span className="rounded-md border border-white/5 bg-[#0B0D12]/60 py-1">
+                  <strong className="text-[#38BDF8]">X</strong> Speed
+                </span>
+                <span className="rounded-md border border-white/5 bg-[#0B0D12]/60 py-1">
+                  <strong className="text-[#F5A623]">Y/Fist</strong> Time
+                </span>
+              </div>
             )}
           </div>
         </div>

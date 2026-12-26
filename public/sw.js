@@ -1,4 +1,4 @@
-const CACHE_NAME = "cogitoiq-lab-v1";
+const CACHE_NAME = "cogitoiq-lab-v2";
 const PRECACHE_URLS = [
   "/",
   "/arena",
