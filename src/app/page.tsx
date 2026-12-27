@@ -22,6 +22,7 @@ import {
   XAxis,
 } from "recharts";
 import { HeroCanvasLoader } from "@/components/HeroCanvasLoader";
+import DataPulseStrip from "@/components/DataPulseStrip";
 
 const MINI_RETENTION = [
   { sec: "0s", hook: 100, base: 100 },
@@ -164,6 +165,17 @@ export default function HomePage() {
           <HeroCanvasLoader />
         </motion.div>
       </section>
+
+      {/* Interactive ECG Telemetry Strip */}
+      <motion.div
+        className="mt-12 sm:mt-16"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.48 }}
+      >
+        <DataPulseStrip />
+      </motion.div>
 
       {/* Featured Bento Split (3 cards) */}
       <section aria-labelledby="bento-heading" className="mt-12 sm:mt-16">
